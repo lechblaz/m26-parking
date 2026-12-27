@@ -87,15 +87,25 @@ def layout(sc,mode):
         
         L['rain']=(40.3,5.4,2.2,1.2);L['newtrees']=[(-1.3,5.2),(1.7,5.3),(1.9,10.0),(23,5.4),(44.6,5.6)]
         if F2:
+            # planes (P), silver maples (S), magnolias (M): s, d, crown radius drawn at about 20 years
+            NT=[(-.5,10,3.6,'P'),(45,20.5,3.6,'P'),(33.3,7.2,3.1,'S'),(50.3,17.35,3.1,'S'),(-2.6,5.2,1.7,'M'),(1.6,5.3,1.7,'M'),(14.8,4.9,1.7,'M'),(24.6,5.2,1.7,'M'),(30.8,5.2,1.7,'M'),(44.6,5.6,1.7,'M'),(62.4,5.2,1.7,'M')]
+            L['newtrees']=[t[:3] for t in NT];L['spec']=[t[3] for t in NT]
+            # low path lights 0.25 m off the paving, garden side; 'b' bollard, 'w' step light in the ramp wall at no. 22
+            lt=[(s,2.2) for s in(-3.6,1,5.6,10.2,14.8,19.4,24)]+[(s,2.2) for s in(31.4,36,40.6,45.2,49.8,54.4,59)]+[(s,2.2) for s in(68.4,73,77.6,82.2,86.8,91.4)]
+            lt+=[(26.85,3.6),(28.55,3.6),(26.85,6.3),(28.55,6.3),(63.95,3.9),(65.65,3.9),(-6.35,4.2),(-6.35,7.2),(-6.35,10)]
+            L['lights']=[(*p,'b') for p in lt]+[(94.76,q,'w') for q in(-6.3,-8.3,-10.3,-12.2)]+[(23.35,7.0,'c'),(32.05,7.0,'c')]
+            L['hammock']=[(7,9.3),(12.3,8.9)]
             # 2F: road outline first. Constant width per section, straight kerbs, one angle per bend.
             F=14.25;WA=EV('WA','5.0');W2=EV('W2','3.5');W3=EV('W3','3.0');TH=math.radians(EV('TH','29'));N=F+WA;XI=95.96;RO=EV('RO','1')
             c,sn=math.cos(TH),math.sin(TH);B0=(45.5,F-2.5);f0=(B0[0]+2.5*sn,B0[1]+2.5*c)
             al=lambda t,o:(f0[0]+c*t+sn*o,f0[1]-sn*t+c*o)     # along the angled cars, o = into the road
             sl2=-.1115;q=math.hypot(1,sl2);uu=(1/q,sl2/q);at=lambda t,o:(65.7+uu[0]*t-uu[1]*o,6.88+uu[1]*t+uu[0]*o)  # along the cars at 22A/22
             L['stalls']=[]
-            L['bay']=box(x1-2.5,7.05,x2,F)
+            BX0,BX1=x1-2.5,x2+2.5;AXB=(BX0+BX1)/2;assert abs(AXB-27.7)<.001   # centred on the door axis of no. 26
+            L['bay']=unary_union([box(BX0,7.05,BX1,F).buffer(-1.5).buffer(1.5,quad_segs=12),box(BX0,10,BX1,F)])
+            L['temp']=[box(AXB+q*2.35-1.5,8.05,AXB+q*2.35+1.5,14.05) for q in(-1,1)]
             tn=math.tan(TH);S0=13.4;SE=S0+(16.25-F)/tn;sh=WA*math.tan(TH/2);fr=16.25-2.5*tn   # diagonal at no. 28: both kerbs at the same angle
-            for x0,d0,n in((x1-32.5,11.25,8),(S0,fr-5,1),(x1-10,F-5,3),(x2,F-5,4)): r,x=row(x0,d0,'c'*n);L['stalls']+=r
+            for x0,d0,n in((x1-32.5,11.25,8),(S0,fr-5,1),(x1-10,F-5,3),(BX1,F-5,3)): r,x=row(x0,d0,'c'*n);L['stalls']+=r
             L['apron']=unary_union([Polygon([(S0,fr),(S0+2.5,fr),(S0,16.25)]),Polygon([(S0+2.5,F),(SE,F),(S0+2.5,fr)])])
             L['stalls']+=[('c',box(18.4+6*i,N,24.4+6*i,N+2.5)) for i in range(4)]+[('c',box(39.5,F-2.5,45.5,F))]
             L['stalls']+=[('c',Polygon([al(6*i,0),al(6*i+6,0),al(6*i+6,-2.5),al(6*i,-2.5)])) for i in range(2)]
@@ -266,7 +276,7 @@ def layout(sc,mode):
     hz+=[box(-19.4,17.75,-9,17.9)] if 0 else []
     if mode=='C': hz+=[box(18.2,9.0,34,9.75)]+([] if keep else [box(-3.5,10.7,17.5,11.45)])
     green_in=green.buffer(-.08)
-    L['hedge']=unary_union(hz).buffer(.01).intersection(green_in).difference(unary_union([Point(t[:2]).buffer(.5) for t in L['kept']]))
+    L['hedge']=unary_union(hz).buffer(.01).intersection(green_in).difference(unary_union([Point(t[:2]).buffer(.5) for t in L['kept']+(L['newtrees'] if F2 else [])]))
     L['beds']=unary_union([green_in.intersection(box(60,2.4,101,10.5)),green_in.intersection(box(10,21.3,62,23)).difference(L['lane'].buffer(.1))]).difference(L['hedge'].buffer(.1))
     L['paths']=[]
     if mode=='D':
@@ -302,6 +312,20 @@ def check(L):
     for t in L['newtrees']:
         assert Point(t).distance(PIPES)>=2,(L['id'],'pipe',t,Point(t).distance(PIPES))
         assert L['green'].buffer(-.4).contains(Point(t)),(L['id'],'tree not in green',t)
+    if L['id']=='2F':
+        NW=[(*t[:2],k) for t,k in zip(L['newtrees'],L['spec'])];ALL=[(*t[:2],'K') for t in L['kept']]+NW
+        for t in NW:
+            p=Point(t[:2]);big=t[2] in 'PS'
+            assert WALLS.distance(p)>=(7 if big else 4.8),('tree near wall',t,WALLS.distance(p))
+            assert L['lane'].distance(p)>=.9 and all(g.distance(p)>=.6 for g in S+[L['bay']]),('tree near paving',t)
+            for u in ALL:
+                if u!=t:
+                    m=5.5 if big and u[2] in 'PS' else 3;assert math.dist(t[:2],u[:2])>=m,('trees too close',t,u,math.dist(t[:2],u[:2]))
+        for a,b,k in L['lights']:
+            if k=='b':assert L['green'].distance(Point(a,b))<.01 and .1<=L['walk'].distance(Point(a,b))<=.4,('light',a,b,L['green'].distance(Point(a,b)),L['walk'].distance(Point(a,b)))
+            if k=='c':assert L['green'].contains(Point(a,b)) and .3<L['bay'].distance(Point(a,b))<1,('bay light',a,b)
+        for q in L['temp']:assert L['bay'].buffer(.001).contains(q),'temporary space outside the bay'
+        r['temp']=len(L['temp'])
     wk=L['walk'].difference(unary_union((ST2 if L['id']=='2F' else STEPS)+L.get('wells',[])+[box(-6.2,0,-4.8,.6),box(-2.7,0,-1.2,.6),box(86.9,0,91.5,.7),box(42.6,0,44.1,.74)]))
     def conn(w):
         z=wk.buffer(-w/2+.01);z=[z] if z.geom_type=='Polygon' else list(z.geoms)
@@ -376,5 +400,5 @@ if __name__=='__main__':
     print('today green',old.area,'site',SITE.area)
     D={'site':J(SITE),'plots':{k:J(v) for k,v in PL.items()},'p232':J(P232),'steps':[J(b)[0] for b in STEPS],'pipes':[list(x.coords) for x in PIPES.geoms],'neigh':NEIGH,'nb':NB,'today':{'green':old.area},'area':SITE.area,'L':{}}
     for i,L in out.items():
-        D['L'][i]=dict(r=L['r'],stalls=[[k,J(g)[0][0]] for k,g in L['stalls']],bay=J(L['bay']),bikes=[J(b)[0] for b in L['bikes']],path=[[round(x,2),round(y,2)] for x,y in L['path'].coords],new=L['newtrees'],kept=L['kept'],lost=L['lost'],rain=L['rain'],blds=[J(b)[0] for b in L['blds']],rx=L.get('rx'),slack=L.get('slack'),road=L.get('road'),**{k:J(L.get(k)) for k in('lane','walk','terr','green','hedge','beds','ivy','well','apron')})
+        D['L'][i]=dict(r=L['r'],stalls=[[k,J(g)[0][0]] for k,g in L['stalls']],bay=J(L['bay']),bikes=[J(b)[0] for b in L['bikes']],path=[[round(x,2),round(y,2)] for x,y in L['path'].coords],new=L['newtrees'],kept=L['kept'],lost=L['lost'],rain=L['rain'],spec=L.get('spec'),lights=L.get('lights'),hammock=L.get('hammock'),blds=[J(b)[0] for b in L['blds']],rx=L.get('rx'),slack=L.get('slack'),road=L.get('road'),**{k:J(unary_union(L[k]) if isinstance(L.get(k),list) else L.get(k)) for k in('lane','walk','terr','green','hedge','beds','ivy','well','apron','temp')})
     json.dump(D,open('data.json','w'),separators=(',',':'));print(len(open('data.json').read()))

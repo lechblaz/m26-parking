@@ -49,3 +49,10 @@ Path-traced in Blender 5.2 (Cycles, CPU) from the same data.json as the plan. Im
 Walk-through chosen by the owner over a free-moving 3D model or photoreal views of all nine layouts: 38 linked 360 degree points (docs/source/render/pts.py), embedded in index.html as WebP, with ground rings, mini-map and list.
 Road surface: red-brown clinker, 20 x 5 cm, herringbone with zigzags across the road, double edge course, dark kerb, as on ul. Podstaroscich (owner's reference photo). It replaces asphalt in the renders, and in the plan and 3D model of every layout. Pattern and brick positions: clinker.py. The apron between the site and the Mickiewicza carriageway stays asphalt.
 Ivy: simulated growth from the wall strip, about 60% of the wall around the windows on 28-22 and on the end wall of 22; none on the side wall of Mieroslawskiego 19, which has no planting strip.
+
+## Delivery area, trees, evening lights and hammock in 2F (2026-12-27)
+Owner's request. Delivery area 8.6 x 7.2 m (s 23.4 to 32.0), centred on the door axis of no. 26, same clinker as the road, garden corners rounded with a 1.5 m radius, two dashed short-stay spaces of 3 x 6 m with 1.7 m between them. "15 min" is a proposal. 25 permanent spaces + 2 short-stay, 698 m2 planted.
+Vehicles (sim5.py, simF5.txt; other short-stay space occupied): taxi and 6 m van can use either space; a 7 m van can reach Mickiewicza only from the space on the no. 28 side. Trucks tested with the area empty (simF.txt).
+New trees: 2 planes, 2 silver maples, 7 magnolias; the generator checks 2 m to pipes, 7 m (big) or 4.8 m (magnolia) to walls, spacing and paving. They replace the five small trees of the earlier 2F.
+Lights: bollards on the garden side of the paths, step lights in the ramp wall at 22. Evening pictures: night.py, 4 stills and 18 walk points (EVE in pts.py). Mood only, no lighting calculation.
+Hammock between the existing trees at (7, 9.3) and (12.3, 8.9).

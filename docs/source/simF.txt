@@ -1,30 +1,30 @@
-Taxi 4.9 in, neighbours parked | OK direction changes 1, path 46 m
+Taxi 4.9 in, neighbours parked | OK direction changes 1, path 47 m
 Taxi 4.9 in, one neighbour space empty | OK direction changes 1, path 46 m
-Taxi 4.9 out by Mickiewicza | OK direction changes 0, path 85 m
+Taxi 4.9 out by Mickiewicza | OK direction changes 0, path 83 m
 Taxi 4.9 drive through past the bay | OK direction changes 0, path 77 m
-Taxi 4.9 out by Mieroslawskiego | OK direction changes 0, path 41 m
-Taxi 4.9 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 40 m
+Taxi 4.9 out by Mieroslawskiego | OK direction changes 0, path 42 m
+Taxi 4.9 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 41 m
 Van 5.93 in, neighbours parked | OK direction changes 1, path 48 m
 Van 5.93 in, one neighbour space empty | OK direction changes 1, path 47 m
-Van 5.93 out by Mickiewicza | OK direction changes 0, path 86 m
+Van 5.93 out by Mickiewicza | OK direction changes 0, path 84 m
 Van 5.93 drive through past the bay | OK direction changes 0, path 77 m
-Van 5.93 out by Mieroslawskiego | OK direction changes 0, path 41 m
-Van 5.93 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 40 m
-Van 6.97 in, neighbours parked | OK direction changes 3, path 50 m
-Van 6.97 in, one neighbour space empty | OK direction changes 3, path 50 m
-Van 6.97 out by Mickiewicza | OK direction changes 4, path 88 m
-Van 6.97 drive through past the bay | NO ROUTE; furthest s 98.0 d 4.6 angle -186; lowest d 3.7 at s 97.9
-Van 6.97 out by Mieroslawskiego | OK direction changes 2, path 42 m
-Van 6.97 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 40 m
-Skip truck 7.0 in, neighbours parked | OK direction changes 3, path 51 m
-Skip truck 7.0 in, one neighbour space empty | OK direction changes 3, path 52 m
-Skip truck 7.0 out by Mickiewicza | NO ROUTE; furthest s 59.4 d 9.3 angle 158; lowest d 8.8 at s 28.0
-Skip truck 7.0 drive through past the bay | NO ROUTE; furthest s 59.3 d 9.3 angle -201; lowest d 8.9 at s 25.3
-Skip truck 7.0 out by Mieroslawskiego | OK direction changes 2, path 44 m
-Skip truck 7.0 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 40 m
-Truck 8.0 in, neighbours parked | OK direction changes 7, path 57 m
-Truck 8.0 in, one neighbour space empty | OK direction changes 7, path 58 m
-Truck 8.0 out by Mickiewicza | NO ROUTE; furthest s 59.2 d 9.5 angle 158; lowest d 9.3 at s 25.8
-Truck 8.0 drive through past the bay | NO ROUTE; furthest s 58.9 d 9.6 angle -204; lowest d 9.3 at s 26.1
-Truck 8.0 out by Mieroslawskiego | OK direction changes 8, path 51 m
-Truck 8.0 out by Mieroslawskiego, neighbour empty | OK direction changes 2, path 41 m
+Van 5.93 out by Mieroslawskiego | OK direction changes 0, path 42 m
+Van 5.93 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 41 m
+Van 6.97 in, neighbours parked | OK direction changes 1, path 50 m
+Van 6.97 in, one neighbour space empty | OK direction changes 1, path 50 m
+Van 6.97 out by Mickiewicza | NO ROUTE; furthest s 97.9 d 4.6 angle 176; lowest d 3.9 at s 97.8
+Van 6.97 drive through past the bay | NO ROUTE; furthest s 97.8 d 4.7 angle 174; lowest d 3.8 at s 97.7
+Van 6.97 out by Mieroslawskiego | OK direction changes 0, path 41 m
+Van 6.97 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 41 m
+Skip truck 7.0 in, neighbours parked | OK direction changes 1, path 51 m
+Skip truck 7.0 in, one neighbour space empty | OK direction changes 1, path 51 m
+Skip truck 7.0 out by Mickiewicza | NO ROUTE; furthest s 59.5 d 9.4 angle 156; lowest d 8.9 at s 25.0
+Skip truck 7.0 drive through past the bay | NO ROUTE; furthest s 59.5 d 9.3 angle -202; lowest d 8.9 at s 27.9
+Skip truck 7.0 out by Mieroslawskiego | OK direction changes 2, path 42 m
+Skip truck 7.0 out by Mieroslawskiego, neighbour empty | OK direction changes 0, path 41 m
+Truck 8.0 in, neighbours parked | OK direction changes 3, path 53 m
+Truck 8.0 in, one neighbour space empty | OK direction changes 3, path 53 m
+Truck 8.0 out by Mickiewicza | NO ROUTE; furthest s 58.9 d 9.6 angle 158; lowest d 9.2 at s 29.4
+Truck 8.0 drive through past the bay | NO ROUTE; furthest s 58.9 d 9.6 angle -204; lowest d 9.2 at s 29.3
+Truck 8.0 out by Mieroslawskiego | OK direction changes 2, path 44 m
+Truck 8.0 out by Mieroslawskiego, neighbour empty | OK direction changes 2, path 42 m

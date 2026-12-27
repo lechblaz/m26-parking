@@ -25,7 +25,8 @@ srgb=np.where(col<.0031308,col*12.92,1.055*col**(1/2.4)-.055);Image.fromarray((s
 tilt=((A/n-.5)*(R[:,4][idd]-.5)+(B-.5)*(R[:,5][idd]-.5)*.6)*.22
 h=.12+.62*rnd**.5+brick*(.14*(R[:,1][idd]-.5)+tilt+.012*fine+.02*mid);h=np.clip(h,0,1);Image.fromarray((h*65535).astype(np.uint16)).save(W+'ph/a/tex/clinker_disp.png')
 # --- laying plan
-L=json.load(open(W+'work/data.json'))['L']['2F'];U=[Polygon(p[0],p[1:]).buffer(0) for p in L['lane']]
+L=json.load(open(W+'work/data.json'))['L']['2F'];U=[Polygon(p[0],p[1:]).buffer(0) for p in L['lane']+L['bay']]
+KB=unary_union(U).buffer(.01,join_style=2).buffer(-.01,join_style=2);KB=max(getattr(KB,'geoms',[KB]),key=lambda x:x.area)
 U+=[Polygon([(-23,16.5),(-18.8,16.5),(-18.8,21.35),(-23,21.35)]),Polygon([(95.9,-20),(99.35,-20),(99.2,-12),(95.96,-12)])]
 lane=unary_union(U).buffer(.01,join_style=2).buffer(-.01,join_style=2);print('lane',lane.geom_type,round(lane.area,1));lane=max(lane.geoms,key=lambda x:x.area) if lane.geom_type!='Polygon' else lane
 rd=L['road']
@@ -46,4 +47,4 @@ for off,wd in((.105,.105),(.187,.047)):
             for v,w in zip(P,P[1:]):
                 l=math.dist(v,w)
                 if l>.03:out['bricks'].append([*((v+w)/2).round(4).tolist(),round(l-.005,4),wd,math.atan2(w[1]-v[1],w[0]-v[0])])
-out['lane']=[rg(lane)];print('edge bricks',len(out['bricks']));json.dump(out,open('clinker.json','w'))
+out['lane']=[rg(lane)];out['kerb']=[rg(KB)];print('edge bricks',len(out['bricks']));json.dump(out,open('clinker.json','w'))

@@ -11,9 +11,11 @@ E=d['L']['2E']['r']['cars'];H=d['L']['2F']['r']['cars'];t=t.replace('@@H1',str(H
 import os
 R='../r/web/';t=t.replace('window.PHOTO','window.SHOT={'+','.join('%s:"data:image/jpeg;base64,%s"'%(f[:-4],b(R+f)) for f in sorted(os.listdir(R)))+'};window.PHOTO',1)
 import sys;sys.path.insert(0,'../r')
-from pts import P,K
+from pts import P,K,EVE
+t=t.replace('@@E;',json.dumps(EVE)+';',1)
+F=d['L']['2F'];p=F['r']['plots'];Wd=['no','one','two','three','four'];t=t.replace('@@QL low',str(sum(l[2]!='w' for l in F['lights']))+' low').replace('@@T more',Wd[d['L']['2B']['r']['cars']-H]+' more').replace('@@O<',f"{p['133/1']} permanent spaces stand on plot 133/1, {p['133/3']} on 133/3 (no. 26) with the delivery area, and {p['133/4']} on 133/4. {F['r']['split']} spaces, counting the delivery area, cross a border.<")
 Wk={k:[p[0],p[1],p[2],p[3],[b if a==k else a for a,b in K if k in(a,b)]] for k,p in P.items()};t=t.replace('@@W',json.dumps(Wk,ensure_ascii=False,separators=(',',':')),1)
-t=t.replace('<script>window.DATA',''.join(f'<script type="text/plain" id="w_{k}">{b("../r/wweb/"+k+".webp")}</script>\n' for k in P)+'<script>window.DATA',1)
+t=t.replace('<script>window.DATA',''.join(f'<script type="text/plain" id="w_{k}">{b("../r/wweb/"+k+".webp")}</script>\n' for k in P)+''.join(f'<script type="text/plain" id="w_n_{k}">{b("../r/nweb/"+k+".webp")}</script>\n' for k in EVE)+'<script>window.DATA',1)
 for k,v in {'@@F1':b(f%'latin'),'@@F2':b(f%'latin-ext'),'@@D':open('../work/data.json').read(),'@@P':b('../work/ortho.jpg'),'@@J':open('app.min.js').read().replace('</script','<\\/script')}.items(): t=t.replace(k,v,1)
 open(''+__import__('os').environ.get('OUT','/home/lechblaz/src/local/m26-parking/index.html')+'','w').write(t);print(len(t))
 P

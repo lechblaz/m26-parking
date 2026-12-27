@@ -1,0 +1,18 @@
+left Taxi 4.9 in | OK direction changes 1, path 45 m
+left Taxi 4.9 out by Mickiewicza | OK direction changes 0, path 86 m
+left Taxi 4.9 out by Mieroslawskiego | OK direction changes 0, path 40 m
+left Van 5.93 in | OK direction changes 1, path 46 m
+left Van 5.93 out by Mickiewicza | OK direction changes 0, path 86 m
+left Van 5.93 out by Mieroslawskiego | OK direction changes 2, path 41 m
+right Taxi 4.9 in | OK direction changes 1, path 49 m
+right Taxi 4.9 out by Mickiewicza | OK direction changes 0, path 82 m
+right Taxi 4.9 out by Mieroslawskiego | OK direction changes 0, path 44 m
+right Van 5.93 in | OK direction changes 2, path 51 m
+right Van 5.93 out by Mickiewicza | OK direction changes 2, path 83 m
+right Van 5.93 out by Mieroslawskiego | OK direction changes 0, path 44 m
+left Van 6.97 in | OK direction changes 3, path 48 m
+left Van 6.97 out by Mickiewicza | OK direction changes 4, path 88 m
+left Van 6.97 out by Mieroslawskiego | OK direction changes 2, path 44 m
+right Van 6.97 in | OK direction changes 4, path 55 m
+right Van 6.97 out by Mickiewicza | NO ROUTE; furthest s 98.0 d 4.3 angle 170; lowest d 4.3 at s 98.0
+right Van 6.97 out by Mieroslawskiego | OK direction changes 2, path 44 m

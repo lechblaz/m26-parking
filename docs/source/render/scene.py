@@ -47,7 +47,7 @@ bay=texm('bay','concrete_pavers',1.92,(.33,.32,.30),.3,sat=.5,val=1.4,nor=1.3,di
 soil=texm('soil','leafy_grass',2,(.030,.055,.010),.86,rough=1);yard=texm('yard','concrete_pavers',1.92,sat=.6,val=1.1,dirt=.4,rough=.9)
 kerb=texm('kerb','plastered_wall_04',1.1,(.42,.41,.39),.6,val=1.2,nor=.5,dirt=.3,rough=.85);conc=texm('conc','plastered_wall_04',1.3,(.5,.49,.47),.5,val=1.2,nor=.5,dirt=.3,rough=.9)
 frame=plain('frame',(.80,.80,.78),.35);brown=plain('brown',(.075,.035,.015),.4);zinc=plain('zinc',(.33,.35,.36),.42,.75);dark=plain('dark',(.02,.022,.024),.45);iron=plain('iron',(.025,.027,.028),.4,.3)
-room=plain('room',(.035,.03,.026),.95);curt=plain('curt',(.62,.60,.55),.95);blind=plain('blind',(.42,.38,.31),.9);paint=plain('paint',(.55,.55,.52),.7);canvas=plain('canvas',(.62,.55,.42),.9);wood=plain('wood',(.22,.11,.045),.55);teal=plain('teal',(.05,.2,.21),.5)
+room=plain('room',(.035,.03,.026),.95);lit=[plain(f'lit{i}',(.035,.03,.026),.95) for i in range(3)];RL=random.Random(12);curt=plain('curt',(.62,.60,.55),.95);blind=plain('blind',(.42,.38,.31),.9);paint=plain('paint',(.55,.55,.52),.7);canvas=plain('canvas',(.62,.55,.42),.9);wood=plain('wood',(.22,.11,.045),.55);teal=plain('teal',(.05,.2,.21),.5)
 q=N('glass');t=q.t;gl=q.n('ShaderNodeBsdfGlossy');gl.inputs['Roughness'].default_value=.015;tr=q.n('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.72,.78,.77,1);fr=q.n('ShaderNodeFresnel');fr.inputs[0].default_value=1.9;mx=q.n('ShaderNodeMixShader');q.l(fr.outputs[0],mx.inputs[0]);q.l(tr.outputs[0],mx.inputs[1]);q.l(gl.outputs[0],mx.inputs[2]);q.l(mx.outputs[0],t.nodes['Material Output'].inputs[0]);glass=q.m
 bark=texm('bark','bark_willow',1.0,(.16,.13,.10),.5,nor=2,rough=.95)
 lime=leafm('lime',(.045,.115,.018),(.10,.19,.035));limed=leafm('limed',(.03,.085,.018),(.065,.14,.03));young=leafm('young',(.10,.20,.035),(.17,.27,.06));ivym=leafm('ivym',(.022,.07,.014),(.07,.14,.028),.25);boxm=leafm('boxm',(.028,.075,.015),(.06,.13,.025),.25);gr=leafm('gr',(.045,.10,.014),(.115,.18,.035),.35);petal=leafm('petal',(.75,.45,.52),(.85,.68,.72),.3)
@@ -71,7 +71,8 @@ def wall(o,u,n,w,h,holes,m,z0=0,thick=.42):
         for p in([P(a,e),P(a,e,dp),P(a,f,dp),P(a,f)],[P(b,e),P(b,f),P(b,f,dp),P(b,e,dp)],[P(a,f),P(a,f,dp),P(b,f,dp),P(b,f)],[P(a,e),P(b,e),P(b,e,dp),P(a,e,dp)]):quad(p,m)
         fm=brown if kind in('cellar','door') else frame;T=.07;k=dp+.0
         F.poly([P(a,e,dp-.02),P(b,e,dp-.02),P(b,f,dp-.02),P(a,f,dp-.02)],glass)
-        F.poly([P(a,e,-.75),P(b,e,-.75),P(b,f,-.75),P(a,f,-.75)],room)
+        rm=RL.choice(lit) if RL.random()<(.42 if kind=='win' else 1 if kind in('stair','shop') else 0) else room
+        F.poly([P(a,e,-.75),P(b,e,-.75),P(b,f,-.75),P(a,f,-.75)],rm)
         for p in([P(a,e,dp),P(a,f,dp),P(a,f,-.75),P(a,e,-.75)],[P(b,e,dp),P(b,f,dp),P(b,f,-.75),P(b,e,-.75)]):F.poly(p,room)
         if kind=='win':
             r=random.random()
@@ -172,7 +173,7 @@ G.poly([(-150,-150,-.06),(200,-150,-.06),(200,200,-.06),(-150,200,-.06)],soil)
 G.poly([(-34,-60,-.04),(-22.5,-60,-.04),(-22.5,120,-.04),(-34,120,-.04)],street);G.poly([(-22.5,-15,-.03),(-19.5,-15,-.03),(-19.5,60,-.03),(-22.5,60,-.03)],sidew)
 G.poly([(-22.5,-20,-.025),(110,-20,-.025),(110,-12.62,-.025),(-22.5,-12.62,-.025)],sidew);G.poly([(-60,-45,-.045),(160,-45,-.045),(160,-31,-.045),(-60,-31,-.045)],street)
 G.poly([(5,22.4,-.03),(47,22.4,-.03),(66,20,-.03),(66,60,-.03),(5,60,-.03)],yard)
-G.poly([(95.9,-31.2,-.02),(99.35,-31.2,-.02),(99.35,-19.9,-.02),(95.9,-19.9,-.02)],asph);G.poly([(-37.5,-60,-.03),(-34,-60,-.03),(-34,120,-.03),(-37.5,120,-.03)],sidew);G.box((-33.95,30,-.03),(.15,180,.10),stone);E(CK['lane'],-.008,joint);[E([p],.0,clinkm(f'clinker{i}',a),-.02) for i,(p,a) in enumerate(CK['field'])];[G.box((x,y,-.02),(l,w,.04+.002*random.random()),ebrick,a) for x,y,l,w,a in CK['bricks']];E(L['walk'],.075,pave);E(L['terr'],.085,pave);E(L['green'],.05,soil);E(L['beds'],.06,soil);E(L['hedge'],.06,soil);E(L['ivy'],.05,soil);E(L['bay'],.02,bay);E(L['apron'],.02,grid)
+G.poly([(95.9,-31.2,-.02),(99.35,-31.2,-.02),(99.35,-19.9,-.02),(95.9,-19.9,-.02)],asph);G.poly([(-37.5,-60,-.03),(-34,-60,-.03),(-34,120,-.03),(-37.5,120,-.03)],sidew);G.box((-33.95,30,-.03),(.15,180,.10),stone);E(CK['lane'],-.008,joint);[E([p],.0,clinkm(f'clinker{i}',a),-.02) for i,(p,a) in enumerate(CK['field'])];[G.box((x,y,-.02),(l,w,.04+.002*random.random()),ebrick,a) for x,y,l,w,a in CK['bricks']];E(L['walk'],.075,pave);E(L['terr'],.085,pave);E(L['green'],.05,soil);E(L['beds'],.06,soil);E(L['hedge'],.06,soil);E(L['ivy'],.05,soil);E(L['apron'],.02,grid)
 for k,qd in L['stalls']:E([[qd]],.02,grid)
 def line(a,b,w,z,m):
     l=math.dist(a,b);G.box(((a[0]+b[0])/2,(a[1]+b[1])/2,z),(l+w*.5,w,.01),m,math.atan2(b[1]-a[1],b[0]-a[0]))
@@ -184,10 +185,21 @@ for k,qd in L['stalls']:
         if key in done:continue
         done.add(key);line(a,b,.07,.022,paint)
 bx=np.array(L['bay'][0][0]);x0,y0=bx.min(0);x1,y1=bx.max(0)
-for a,b in(((x0,y0),(x1,y0)),((x0,y0),(x0,y1)),((x1,y0),(x1,y1)),((x0,y1),(x1,y1))):line(a,b,.12,.023,paint)
+# temporary spaces: dashed outline of pale setts laid flush in the clinker, and a flat '15 MIN'
+sett=texm('sett','concrete_pavers',.9,(.62,.60,.55),.75,sat=.2,val=1.5,nor=.6,dirt=.25,rough=.8)
+def dash(a,b,n):
+    a,b=np.array(a),np.array(b);l=np.linalg.norm(b-a);u=(b-a)/l;an=math.atan2(u[1],u[0]);p=l/(2*n-1)
+    for i in range(n):
+        k=max(1,round(p/.2))
+        for j in range(k):c=a+u*(2*i*p+(j+.5)*p/k);G.box((*c,.0),(p/k-.006,.10,.0075+.05),sett,an)
+TXT=[]
+for q in L['temp']:
+    r=np.array(q[0]);a,b=r.min(0),r.max(0);dash(a,(a[0],b[1]),7);dash((b[0],a[1]),b,7);dash(a,(b[0],a[1]),4);dash((a[0],b[1]),b,4)
+    for t,sz,dy in(('P',1.15,.62),('15 MIN',.62,-.35)):
+        cu=bpy.data.curves.new('t','FONT');cu.body=t;cu.size=sz;cu.align_x='CENTER';cu.align_y='CENTER';cu.offset=.012;o=link(bpy.data.objects.new('txt',cu));o.location=((a[0]+b[0])/2,(a[1]+b[1])/2+1.6-dy,.0062);o.rotation_euler=(0,0,math.pi);cu.materials.append(paint)
 G.done()
 K=Mesh('kerb')
-for p in L['lane']:
+for p in CK['kerb']:
     r=p[0]
     sg=[]
     for a,b in zip(r,r[1:]):
@@ -196,7 +208,7 @@ for p in L['lane']:
     for a,b,nn in sg:
         l=math.dist(a,b)-(.056 if nn>1 else 0)
         if l>.02:
-            m=((a[0]+b[0])/2,(a[1]+b[1])/2);flush=any(inside([m],[[list(np.mean(qd[:4],0)+(np.array(c)-np.mean(qd[:4],0))*1.04) for c in qd]])[0] for _,qd in L['stalls']) or (x0-.2<m[0]<x1+.2 and abs(m[1]-y1)<.3)
+            m=((a[0]+b[0])/2,(a[1]+b[1])/2);flush=any(inside([m],[[list(np.mean(qd[:4],0)+(np.array(c)-np.mean(qd[:4],0))*1.04) for c in qd]])[0] for _,qd in L['stalls']) or (abs(m[1]-y0)<.1 and 27.0<m[0]<28.4)
             kn=globals().get('kn',0)+1;K.box((*m,(.0 if flush else .035)+(kn%3)*.0012),(l+.05,.10,.06 if flush else .13),stone,math.atan2(b[1]-a[1],b[0]-a[0]))
 for p in L['well']: # light wells: concrete rim + grate
     r=np.array(p[0]);a,b=r.min(0),r.max(0);c=(a+b)/2;w,d=b-a
@@ -306,7 +318,7 @@ def objs(c):
 sh=objs(lib('shrub_02',['shrub_02_LOD0'])[0])+objs(lib('shrub_03',['shrub_03_LOD0'])[0]);pw=objs(lib('periwinkle_plant',['periwinkle_plant_LOD1'])[0])
 X,Y,rx,ry=L['rain'];n=420;a=rng.random(n)*6.28;q=rng.random(n)**.5;scatter('rain',np.column_stack([X+rx*q*np.cos(a),Y+ry*q*np.sin(a),np.full(n,.04)]),up(n,.1),.6+.7*rng.random(n),[tuft(30+i,60,.10,.5) for i in range(3)]+pw)
 e=[]
-for t in L['kept']+[[*x,1] for x in L['new']]:
+for t in L['kept']+[[*x[:2],1] for x in L['new']]:
     n=int(26*min(t[2],2.4));a=rng.random(n)*6.28;r=.25+rng.random(n)*.75;e.append(np.column_stack([t[0]+r*np.cos(a),t[1]+r*np.sin(a),np.full(n,.04)]))
 e=np.concatenate(e);e=e[np.logical_or.reduce([inside(e[:,:2],p) for p in L['green']])];scatter('under',e,up(len(e),.1),.45+.5*rng.random(len(e)),pw)
 P=[]
@@ -317,7 +329,42 @@ P=np.concatenate(P);scatter('bushes',P,up(len(P),.1),.9+.9*rng.random(len(P)),sh
 TR=[tree(f'T{i}',h,r,tk,nc,nl,.095,m,bark,seed=i+3) for i,(h,r,tk,nc,nl,m) in enumerate([(9.6,3.2,.17,420,62000,lime),(10.4,3.3,.19,460,68000,limed),(8.8,3.0,.15,380,56000,lime)])]
 NT=[tree('N0',5.0,1.45,.05,130,12000,.075,young,bark,base=1.7,seed=11),tree('N1',4.6,1.4,.05,130,7000,.06,young,bark,base=1.6,seed=12,flower=petal)]
 for i,t in enumerate(L['kept']):inst(TR[i%3],t[0],t[1],.0,t[2]/3.2,i*1.9)
-for i,t in enumerate(L['new']):inst(NT[i%3==1],t[0],t[1],.02,1,i*1.3)
+pbark=N('pbark');g_=pbark.n('ShaderNodeNewGeometry');no=pbark.n('ShaderNodeTexNoise');no.inputs['Scale'].default_value=3.2;no.inputs['Detail'].default_value=3;no.inputs['Distortion'].default_value=.8;pbark.l(g_.outputs['Position'],no.inputs[0]);ra=pbark.n('ShaderNodeValToRGB');ra.color_ramp.interpolation='CONSTANT';el_=ra.color_ramp.elements;el_.new(.5);el_.new(.6)
+for e_,(p_,c_) in zip(el_,((0,(.17,.15,.10)),(.43,(.33,.31,.21)),(.52,(.50,.48,.36)),(.62,(.24,.23,.15)))):e_.position=p_;e_.color=(*c_,1)
+pbark.l(no.outputs[0],ra.inputs[0]);pbark.l(ra.outputs[0],pbark.b.inputs['Base Color']);pbark.b.inputs['Roughness'].default_value=.8   # plane tree: flaking pale bark
+sbark=texm('sbark','bark_willow',1.0,(.24,.23,.21),.6,nor=1.4,rough=.9);planl=leafm('planl',(.05,.125,.022),(.12,.215,.04));silvl=leafm('silvl',(.075,.15,.045),(.24,.31,.19),.4);magl=leafm('magl',(.045,.12,.022),(.10,.19,.035),.35);magf=leafm('magf',(.62,.28,.40),(.86,.70,.74),.35)
+SP={'P':[tree('PL0',12.6,3.6,.19,440,50000,.135,planl,pbark.m,base=4.4,seed=31)],'S':[tree('SM0',11.2,3.1,.15,420,60000,.095,silvl,sbark,base=3.9,seed=32)],'M':[tree('MG0',4.4,1.65,.06,150,9000,.115,magl,sbark,base=1.0,seed=33,flower=magf),tree('MG1',4.0,1.6,.055,140,8000,.115,magl,sbark,base=.9,seed=34,flower=magf)]}
+for i,(t,k) in enumerate(zip(L['new'],L['spec'])):inst(SP[k][i%len(SP[k])],t[0],t[1],.02,1,i*1.3)
+# hammock between the two trees at no. 28
+def hammock(A,B):
+    A,B=np.array(A,float),np.array(B,float);l=np.linalg.norm(B-A);u=(B-A)/l;v=np.array((-u[1],u[0]));X=Mesh('hammock');cl=[plain('hamA',(.62,.55,.42),.95),plain('hamB',(.10,.20,.17),.95)]
+    h0,L0=1.75,2.7;s0=(l-L0)/2;Z=lambda s:.62+(h0-.62)*((s-l/2)/(l/2))**2;n,m=48,18
+    def pt(i,j):
+        f=i/n;s=s0+L0*f;w=.62*(.32+.68*math.sin(math.pi*min(1,max(0,f)))**.6);q=(j/m-.5)*2;p=A+u*s+v*w*q;return(p[0],p[1],Z(s)+.20*q*q*(.6+.4*math.sin(math.pi*f)))
+    for i in range(n):
+        for j in range(m):
+            P=[pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)];X.poly(P,cl[1] if j%6 in(1,) else cl[0])
+    X.done();cu=bpy.data.curves.new('ropes','CURVE');cu.dimensions='3D';cu.bevel_depth=.006;cu.materials.append(cl[0])
+    def rope(*P):
+        sp=cu.splines.new('POLY');sp.points.add(len(P)-1)
+        for a,b in zip(sp.points,P):a.co=(*b,1)
+    for T,i,sg_ in((A,0,1),(B,n,-1)):
+        kn=T+sg_*u*(s0*.55);kz=Z(s0*.55)+.06;K0=(kn[0],kn[1],kz)
+        for j in range(0,m+1,2):rope(K0,pt(i,j))
+        rope((T[0]+sg_*u[0]*.12,T[1]+sg_*u[1]*.12,h0+.12),K0)
+        for z in(-.03,0,.03):rope(*[(T[0]+.19*math.cos(a),T[1]+.19*math.sin(a),h0+.12+z) for a in np.linspace(0,6.283,17)])
+    link(bpy.data.objects.new('ropes',cu))
+hammock(*L['hammock'])
+# path lights: dark bollards 0.6 m, light only downwards; step lights in the ramp wall at no. 22
+bronze=plain('bronze',(.022,.020,.018),.45,.5);lamp=plain('lamp',(.8,.78,.72),.4);Bl=Mesh('bollards')
+for s_,d_,k in L['lights']:
+    if k in'bc':
+        a_=math.pi/2 if s_<-6 or (d_>2.5) else 0;Bl.box((s_,d_,.30),(.09,.055,.60),bronze,a_);tw=1 if k=='c' else -1;a_=0 if k=='c' else a_;q_=(s_,d_+tw*.06) if a_==0 else (s_+(.06 if (26.8<s_<27 or 63.9<s_<64) else -.06),d_)
+        Bl.box((*q_,.585),(.09,.14,.03) if a_==0 else (.14,.09,.03),bronze);Bl.box((*q_,.568),(.07,.10,.006) if a_==0 else (.10,.07,.006),lamp)
+    else:Bl.box((s_,d_,.42),(.03,.26,.09),bronze);Bl.box((s_+.012,d_,.40),(.012,.22,.03),lamp)
+for z_,w_,m_ in((2.02,.10,bronze),(1.93,.075,lamp),(1.84,.10,bronze)):Bl.box((8.1,9.05,z_),(w_,w_,.03 if m_ is bronze else .15),m_)
+Bl.box((8.1,9.05,2.5),(.008,.008,.95),bronze)
+Bl.done()
 fir=lib('fir_tree_01',['fir_tree_01_LOD1'])[0]
 FR=[]
 for o in list(fir.all_objects)[:3]:
@@ -361,7 +408,7 @@ for i,c in enumerate(col):
             k.objects.link(bake(o))
     k.instance_offset=(.56,0,0);CAR.append(k)
 def car(k,x,y,a,rev):inst(k,x,y,.02,.735,a+(0 if rev else math.pi))
-skip={5,14,19};cov=lib('covered_car',['covered_car'])[0];g=random.Random(3)
+skip={5,13,18};cov=lib('covered_car',['covered_car'])[0];g=random.Random(3)
 for i,(k,qd) in enumerate(L['stalls']):
     q=np.array(qd[:4]);m=q.mean(0);e1,e2=q[1]-q[0],q[2]-q[1];v=e1 if np.linalg.norm(e1)>np.linalg.norm(e2) else e2;a=math.atan2(v[1],v[0]);long_=abs(v[0])>abs(v[1])
     if i in skip:continue
@@ -370,7 +417,7 @@ for i,(k,qd) in enumerate(L['stalls']):
     f=np.array((math.cos(a),math.sin(a)));want=f[0]<0 if long_ else (f[1]>0)!=(g.random()<.75) 
     if long_:want=f[0]>0
     car(CAR[[0,1,2,3,0,4,1,2,6,3,5,2][(i*5+i//4)%12]],m[0]+g.uniform(-.06,.06),m[1]+g.uniform(-.1,.1),a+g.uniform(-.012,.012),not want)
-m=((x0+x1)/2-1.2,y1-2.75);car(CAR[2],*m,math.pi/2,False)
+m=(25.35,11.0);car(CAR[2],*m,math.pi/2,False)
 TS=Mesh('taxi');TS.box((m[0],m[1]-.15,1.47),(.62,.2,.14),plain('taxi',(.85,.55,.03),.3));TS.done(.02).location=(0,0,.0)
 # ---- cafe
 tb=lib('outdoor_table_chair_set_01',['outdoor_table_chair_set_01'])[0];U=Mesh('parasol')
@@ -393,7 +440,7 @@ az=math.radians(110);Es,No=math.sin(az),math.cos(az);want=math.atan2(.8746*Es+.4
 tc=nt.nodes.new('ShaderNodeTexCoord');mp=nt.nodes.new('ShaderNodeMapping');mp.inputs['Rotation'].default_value=(0,0,phi-want);nt.links.new(tc.outputs['Generated'],mp.inputs[0]);nt.links.new(mp.outputs[0],e.inputs[0]);nt.links.new(e.outputs[0],nt.nodes['Background'].inputs[0]);nt.nodes['Background'].inputs[1].default_value=1.4
 print('SUN image elevation',round(el,1),'local azimuth',round(math.degrees(want),1))
 sun=link(bpy.data.objects.new('sun',bpy.data.lights.new('sun','SUN')));sun.data.energy=1.5;sun.data.angle=.012;sun.data.color=(1,.93,.82);d=Vector((math.cos(want)*math.cos(math.radians(el)),math.sin(want)*math.cos(math.radians(el)),math.sin(math.radians(el))));sun.rotation_euler=d.to_track_quat('Z','Y').to_euler()
-CAM={'overview':((42,31,45),(37,2.5,0),17.5),'top':((40,6,120),(40,6,0),50),'streetview':((.95,20.79,2.45),(.95-8.49,20.79-5.29,2.45+1.02),19),'entrance':((-25.5,20.3,1.75),(6,14.0,2.3),24),'walkway':((53.6,2.05,1.65),(16,3.0,2.7),25),'no26':((34.2,20.2,2.0),(26.6,2,4.3),21),'pano':((29.5,17.6,1.7),(29.5,0,1.7),20),'exit':((97.6,-19.5,1.75),(93.5,6,2.6),26),'garden':((57,12.6,1.9),(24,9.5,2.9),23),'parking':((-17.2,19.6,2.6),(10,10.5,1.6),24),'corner22':((96.8,9.5,7.5),(90.5,-2,.8),24)}
+CAM={'delivery':((21.5,22.4,5.2),(28.2,9.5,.4),23),'hammock':((5.6,5.4,1.6),(10.4,9.5,1.25),26),'nwalk':((3.4,1.45,1.55),(24,2.6,1.2),24),'ngarden':((4.6,5.0,1.6),(10.6,9.6,1.35),20),'nbay':((20.5,20.2,2.6),(28.6,7,1.6),22),'nover':((14,30,17),(30,3,1.5),24),'overview':((42,31,45),(37,2.5,0),17.5),'top':((40,6,120),(40,6,0),50),'streetview':((.95,20.79,2.45),(.95-8.49,20.79-5.29,2.45+1.02),19),'entrance':((-25.5,20.3,1.75),(6,14.0,2.3),24),'walkway':((53.6,2.05,1.65),(16,3.0,2.7),25),'no26':((34.2,20.2,2.0),(26.6,2,4.3),21),'pano':((29.5,17.6,1.7),(29.5,0,1.7),20),'exit':((97.6,-19.5,1.75),(93.5,6,2.6),26),'garden':((57,12.6,1.9),(24,9.5,2.9),23),'parking':((-17.2,19.6,2.6),(10,10.5,1.6),24),'corner22':((96.8,9.5,7.5),(90.5,-2,.8),24)}
 for n,(p,t,l) in CAM.items():
     c=link(bpy.data.objects.new('cam_'+n,bpy.data.cameras.new(n)));c.location=p;c.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler();c.data.lens=l;
     if n=='top':c.data.type='ORTHO';c.data.ortho_scale=130;c.rotation_euler=(0,0,0)

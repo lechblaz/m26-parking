@@ -9,3 +9,4 @@ P['g0']=(5,5.6,1.7,'Garden at no. 28');P['g1']=(47.3,5.2,1.7,'Garden at no. 24')
 P['a0']=(-2,13,25,'Above Mierosławskiego 19 and no. 28');P['a1']=(42,16,27,'Above no. 24');P['a2']=(86,10,24,'Above no. 22 and the exit')
 K=[(f'r{i:02d}',f'r{i+1:02d}') for i in range(16)]+[(f'w{i:02d}',f'w{i+1:02d}') for i in range(13)]
 K+=[('c0','r01'),('c0','w00'),('w00','r02'),('b0','r06'),('b0','w05'),('w09','r10'),('g0','w02'),('g0','w03'),('g1','w07'),('g1','w08'),('w12','r14'),('w13','r16'),('a0','a1'),('a1','a2'),('a0','r02'),('a0','r03'),('a1','r07'),('a1','b0'),('a2','r12'),('a2','r15')]
+EVE=[f'w{i:02d}' for i in range(14)]+['c0','b0','g0','r06']  # viewpoints that also have an evening picture
